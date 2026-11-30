@@ -1,0 +1,150 @@
+import {
+  MessageCircle, Users, ShoppingBag, Utensils, ShoppingBasket,
+  Plane, Clapperboard, GraduationCap, BriefcaseBusiness, HeartPulse, Sparkles,
+} from 'lucide-react'
+
+export const departments = [
+  { id: 'communication', name: 'Communication', description: 'Stay in touch with the people and teams that matter, through messaging, calls, and email.', icon: MessageCircle, color: 'blue' },
+  { id: 'social-media', name: 'Social Media', description: 'Catch up with friends, creators, communities, and conversations from across the internet.', icon: Users, color: 'pink' },
+  { id: 'shopping-ecommerce', name: 'Shopping & E-commerce', description: 'Browse trusted Indian shopping destinations for fashion, everyday finds, and more.', icon: ShoppingBag, color: 'orange' },
+  { id: 'food-dining', name: 'Food & Dining', description: 'Find a meal, discover nearby favourites, or order from restaurants you love.', icon: Utensils, color: 'red' },
+  { id: 'grocery-essentials', name: 'Grocery & Essentials', description: 'Get groceries and household essentials from services available across India.', icon: ShoppingBasket, color: 'green' },
+  { id: 'travel-transportation', name: 'Travel & Transportation', description: 'Plan a ride, book a ticket, and make your next journey easier to manage.', icon: Plane, color: 'indigo' },
+  { id: 'entertainment-streaming', name: 'Entertainment & Streaming', description: 'Explore video, music, and streaming services for your next break.', icon: Clapperboard, color: 'purple' },
+  { id: 'education-learning', name: 'Education & Learning', description: 'Learn a new skill, prepare for exams, or continue a course at your own pace.', icon: GraduationCap, color: 'cyan' },
+  { id: 'jobs-careers', name: 'Jobs & Careers', description: 'Find opportunities, internships, and career tools from established job platforms.', icon: BriefcaseBusiness, color: 'slate' },
+  { id: 'healthcare-fitness', name: 'Healthcare & Fitness', description: 'Connect with care, health services, and fitness programs through official portals.', icon: HeartPulse, color: 'rose' },
+  { id: 'ai-technology', name: 'AI & Technology', description: 'Open leading AI assistants and technology tools in one convenient place.', icon: Sparkles, color: 'violet' },
+]
+
+// One record per app. departmentIds supports showing the same app in more than one department.
+// App icons are bundled from Apple's public India App Store artwork for consistent, genuine app marks.
+const appRecords = [
+  { id: 'whatsapp', name: 'WhatsApp', description: 'Private messaging, voice, and video calls.', departmentIds: ['communication', 'social-media'], websiteUrl: 'https://web.whatsapp.com', webAvailability: 'Browser app · sign in by linking your phone.', storeSearch: 'WhatsApp Messenger' },
+  { id: 'gmail', name: 'Gmail', description: 'Email from Google with useful inbox tools.', departmentIds: ['communication'], websiteUrl: 'https://mail.google.com', storeSearch: 'Gmail' },
+  { id: 'telegram', name: 'Telegram', description: 'Fast messaging, channels, and large group chats.', departmentIds: ['communication'], websiteUrl: 'https://telegram.org', storeSearch: 'Telegram Messenger' },
+  { id: 'outlook', name: 'Microsoft Outlook', description: 'Email and calendar from Microsoft.', departmentIds: ['communication'], websiteUrl: 'https://outlook.live.com', storeSearch: 'Microsoft Outlook' },
+  { id: 'signal', name: 'Signal', description: 'Private messaging and calls with end-to-end encryption.', departmentIds: ['communication'], websiteUrl: 'https://signal.org', webAvailability: 'No browser client · use the official mobile or desktop app.', storeSearch: 'Signal Private Messenger' },
+
+  { id: 'instagram', name: 'Instagram', description: 'Share photos, videos, stories, and messages.', departmentIds: ['social-media', 'communication'], websiteUrl: 'https://www.instagram.com', storeSearch: 'Instagram' },
+  { id: 'facebook', name: 'Facebook', description: 'Connect with people, groups, and local communities.', departmentIds: ['social-media'], websiteUrl: 'https://www.facebook.com', storeSearch: 'Facebook' },
+  { id: 'x', name: 'X', description: 'Follow live news, ideas, and public conversations.', departmentIds: ['social-media'], websiteUrl: 'https://x.com', storeSearch: 'X' },
+  { id: 'snapchat', name: 'Snapchat', description: 'Share moments and chat with friends.', departmentIds: ['social-media'], websiteUrl: 'https://www.snapchat.com', storeSearch: 'Snapchat' },
+  { id: 'sharechat', name: 'ShareChat', description: 'Explore social content in Indian languages.', departmentIds: ['social-media', 'entertainment-streaming'], websiteUrl: 'https://sharechat.com', storeSearch: 'ShareChat' },
+
+  { id: 'amazon-india', name: 'Amazon India', description: 'Shop for everyday essentials, electronics, fashion, and more.', departmentIds: ['shopping-ecommerce'], websiteUrl: 'https://www.amazon.in', storeSearch: 'Amazon India' },
+  { id: 'flipkart', name: 'Flipkart', description: 'Shop across electronics, fashion, home, and daily needs.', departmentIds: ['shopping-ecommerce'], websiteUrl: 'https://www.flipkart.com', storeSearch: 'Flipkart' },
+  { id: 'myntra', name: 'Myntra', description: 'Fashion, footwear, and beauty shopping.', departmentIds: ['shopping-ecommerce'], websiteUrl: 'https://www.myntra.com', storeSearch: 'Myntra' },
+  { id: 'meesho', name: 'Meesho', description: 'Discover affordable fashion and home products.', departmentIds: ['shopping-ecommerce'], websiteUrl: 'https://www.meesho.com', storeSearch: 'Meesho' },
+  { id: 'ajio', name: 'AJIO', description: 'Shop fashion and lifestyle collections.', departmentIds: ['shopping-ecommerce'], websiteUrl: 'https://www.ajio.com', storeSearch: 'AJIO' },
+
+  { id: 'swiggy', name: 'Swiggy', description: 'Discover restaurants and order food to your door.', departmentIds: ['food-dining', 'grocery-essentials'], websiteUrl: 'https://www.swiggy.com', storeSearch: 'Swiggy' },
+  { id: 'zomato', name: 'Zomato', description: 'Find restaurants and order meals online.', departmentIds: ['food-dining'], websiteUrl: 'https://www.zomato.com', storeSearch: 'Zomato' },
+  { id: 'dominos', name: "Domino's", description: 'Order pizza and sides from Domino’s India.', departmentIds: ['food-dining'], websiteUrl: 'https://www.dominos.co.in', storeSearch: "Domino's Pizza India" },
+  { id: 'mcdonalds', name: "McDonald's", description: 'Browse the menu and order from McDonald’s India.', departmentIds: ['food-dining'], websiteUrl: 'https://www.mcdonaldsindia.com', storeSearch: "McDonald's India" },
+  { id: 'pizza-hut', name: 'Pizza Hut', description: 'Order pizzas and meals from Pizza Hut India.', departmentIds: ['food-dining'], websiteUrl: 'https://www.pizzahut.co.in', storeSearch: 'Pizza Hut India' },
+
+  { id: 'blinkit', name: 'Blinkit', description: 'Order groceries and daily essentials in supported areas.', departmentIds: ['grocery-essentials'], websiteUrl: 'https://blinkit.com', storeSearch: 'Blinkit' },
+  { id: 'zepto', name: 'Zepto', description: 'Shop groceries and everyday essentials in supported areas.', departmentIds: ['grocery-essentials'], websiteUrl: 'https://www.zeptonow.com', storeSearch: 'Zepto' },
+  { id: 'bigbasket', name: 'BigBasket', description: 'Order groceries, fresh produce, and household supplies.', departmentIds: ['grocery-essentials', 'shopping-ecommerce'], websiteUrl: 'https://www.bigbasket.com', storeSearch: 'BigBasket' },
+  { id: 'jiomart', name: 'JioMart', description: 'Shop groceries and daily essentials from JioMart.', departmentIds: ['grocery-essentials'], websiteUrl: 'https://www.jiomart.com', storeSearch: 'JioMart' },
+  { id: 'dmart-ready', name: 'DMart Ready', description: 'Order groceries and household products from DMart.', departmentIds: ['grocery-essentials'], websiteUrl: 'https://www.dmart.in', storeSearch: 'DMart Ready' },
+
+  { id: 'uber', name: 'Uber', description: 'Request rides and manage trips in supported cities.', departmentIds: ['travel-transportation'], websiteUrl: 'https://www.uber.com/in/en/', storeSearch: 'Uber' },
+  { id: 'ola', name: 'Ola', description: 'Book rides and cabs in supported Indian cities.', departmentIds: ['travel-transportation'], websiteUrl: 'https://www.olacabs.com', storeSearch: 'Ola Cabs' },
+  { id: 'rapido', name: 'Rapido', description: 'Book bike taxis, autos, and cabs in supported cities.', departmentIds: ['travel-transportation'], websiteUrl: 'https://www.rapido.bike', storeSearch: 'Rapido' },
+  { id: 'irctc-rail-connect', name: 'IRCTC Rail Connect', description: 'Book and manage train journeys through IRCTC.', departmentIds: ['travel-transportation'], websiteUrl: 'https://www.irctc.co.in', storeSearch: 'IRCTC Rail Connect' },
+  { id: 'redbus', name: 'redBus', description: 'Search and book bus journeys across India.', departmentIds: ['travel-transportation'], websiteUrl: 'https://www.redbus.in', storeSearch: 'redBus' },
+
+  { id: 'youtube', name: 'YouTube', description: 'Watch videos, creators, music, and live streams.', departmentIds: ['entertainment-streaming', 'social-media'], websiteUrl: 'https://www.youtube.com', storeSearch: 'YouTube' },
+  { id: 'netflix', name: 'Netflix', description: 'Stream series, films, and documentaries.', departmentIds: ['entertainment-streaming'], websiteUrl: 'https://www.netflix.com/in/', storeSearch: 'Netflix' },
+  { id: 'prime-video', name: 'Prime Video', description: 'Stream films, series, and live sports.', departmentIds: ['entertainment-streaming'], websiteUrl: 'https://www.primevideo.com', storeSearch: 'Amazon Prime Video' },
+  { id: 'jiohotstar', name: 'JioHotstar', description: 'Stream sports, shows, films, and entertainment.', departmentIds: ['entertainment-streaming'], websiteUrl: 'https://www.hotstar.com/in', storeSearch: 'JioHotstar' },
+  { id: 'spotify', name: 'Spotify', description: 'Listen to music, podcasts, and audiobooks.', departmentIds: ['entertainment-streaming'], websiteUrl: 'https://open.spotify.com', webAvailability: 'Browser player available · sign in for full features.', storeSearch: 'Spotify' },
+
+  { id: 'physics-wallah', name: 'Physics Wallah', description: 'Online classes and learning resources for students.', departmentIds: ['education-learning'], websiteUrl: 'https://www.pw.live', storeSearch: 'Physics Wallah' },
+  { id: 'unacademy', name: 'Unacademy', description: 'Online courses and exam preparation classes.', departmentIds: ['education-learning'], websiteUrl: 'https://unacademy.com', storeSearch: 'Unacademy' },
+  { id: 'coursera', name: 'Coursera', description: 'Learn professional skills through online courses.', departmentIds: ['education-learning'], websiteUrl: 'https://www.coursera.org', storeSearch: 'Coursera' },
+  { id: 'duolingo', name: 'Duolingo', description: 'Build language skills with short daily lessons.', departmentIds: ['education-learning'], websiteUrl: 'https://www.duolingo.com', storeSearch: 'Duolingo' },
+  { id: 'khan-academy', name: 'Khan Academy', description: 'Free lessons and practice across school subjects.', departmentIds: ['education-learning'], websiteUrl: 'https://www.khanacademy.org', storeSearch: 'Khan Academy' },
+
+  { id: 'naukri', name: 'Naukri', description: 'Search jobs and explore career opportunities in India.', departmentIds: ['jobs-careers'], websiteUrl: 'https://www.naukri.com', storeSearch: 'Naukri Job Search' },
+  { id: 'indeed', name: 'Indeed', description: 'Search job listings and explore employers.', departmentIds: ['jobs-careers'], websiteUrl: 'https://in.indeed.com', storeSearch: 'Indeed Job Search' },
+  { id: 'apna', name: 'apna', description: 'Discover jobs and connect with hiring employers.', departmentIds: ['jobs-careers'], websiteUrl: 'https://apna.co', storeSearch: 'apna Jobs' },
+  { id: 'internshala', name: 'Internshala', description: 'Find internships, training, and entry-level roles.', departmentIds: ['jobs-careers'], websiteUrl: 'https://internshala.com', storeSearch: 'Internshala' },
+  { id: 'foundit', name: 'foundit', description: 'Search professional roles and career opportunities.', departmentIds: ['jobs-careers'], websiteUrl: 'https://www.foundit.in', storeSearch: 'foundit job search' },
+
+  { id: 'practo', name: 'Practo', description: 'Find doctors, clinics, and healthcare services.', departmentIds: ['healthcare-fitness'], websiteUrl: 'https://www.practo.com', storeSearch: 'Practo' },
+  { id: 'tata-1mg', name: 'Tata 1mg', description: 'Explore medicines, lab tests, and health services.', departmentIds: ['healthcare-fitness'], websiteUrl: 'https://www.1mg.com', storeSearch: 'Tata 1mg' },
+  { id: 'apollo-247', name: 'Apollo 24|7', description: 'Access online consultations, medicine, and health services.', departmentIds: ['healthcare-fitness'], websiteUrl: 'https://www.apollo247.com', storeSearch: 'Apollo 24|7' },
+  { id: 'pharmeasy', name: 'PharmEasy', description: 'Order medicines and book diagnostic tests.', departmentIds: ['healthcare-fitness'], websiteUrl: 'https://pharmeasy.in', storeSearch: 'PharmEasy' },
+  { id: 'cultfit', name: 'Cult.fit', description: 'Explore workouts, fitness classes, and wellness services.', departmentIds: ['healthcare-fitness'], websiteUrl: 'https://www.cult.fit', storeSearch: 'cult.fit' },
+
+  { id: 'chatgpt', name: 'ChatGPT', description: 'Ask questions, write, learn, and work with AI.', departmentIds: ['ai-technology'], websiteUrl: 'https://chatgpt.com', storeSearch: 'ChatGPT' },
+  { id: 'google-gemini', name: 'Google Gemini', description: 'Get help with writing, planning, learning, and ideas.', departmentIds: ['ai-technology'], websiteUrl: 'https://gemini.google.com', storeSearch: 'Google Gemini' },
+  { id: 'claude', name: 'Claude', description: 'Work through writing, analysis, and ideas with AI.', departmentIds: ['ai-technology'], websiteUrl: 'https://claude.ai', storeSearch: 'Claude by Anthropic' },
+  { id: 'perplexity', name: 'Perplexity', description: 'Research questions and explore answers with sources.', departmentIds: ['ai-technology'], websiteUrl: 'https://www.perplexity.ai', storeSearch: 'Perplexity AI' },
+  { id: 'github', name: 'GitHub', description: 'Explore code, projects, and developer collaboration.', departmentIds: ['ai-technology', 'education-learning'], websiteUrl: 'https://github.com', storeSearch: 'GitHub' },
+
+  // Curated browser-first additions. Each app remains one catalogue record even when it has several departments.
+  { id: 'zoom', name: 'Zoom', description: 'Join and host video meetings in the Zoom web client.', departmentIds: ['communication'], websiteUrl: 'https://zoom.us', webAvailability: 'Web meetings and browser joining available.' },
+  { id: 'discord', name: 'Discord', description: 'Chat and join communities in Discord for web.', departmentIds: ['communication', 'social-media'], websiteUrl: 'https://discord.com', webAvailability: 'Full web client available.' },
+  { id: 'slack', name: 'Slack', description: 'Team messaging and collaboration in your browser.', departmentIds: ['communication'], websiteUrl: 'https://slack.com', webAvailability: 'Full web client available.' },
+  { id: 'google-meet', name: 'Google Meet', description: 'Start or join video meetings from a browser.', departmentIds: ['communication'], websiteUrl: 'https://meet.google.com', webAvailability: 'Full browser experience available.' },
+  { id: 'microsoft-teams', name: 'Microsoft Teams', description: 'Chat, call, and collaborate with Teams for web.', departmentIds: ['communication'], websiteUrl: 'https://teams.microsoft.com', webAvailability: 'Web client available.' },
+  { id: 'proton-mail', name: 'Proton Mail', description: 'Use encrypted email through Proton Mail for web.', departmentIds: ['communication'], websiteUrl: 'https://mail.proton.me', webAvailability: 'Full web client available.' },
+  { id: 'linkedin', name: 'LinkedIn', description: 'Build your professional network and explore career opportunities.', departmentIds: ['social-media', 'jobs-careers'], websiteUrl: 'https://www.linkedin.com', webAvailability: 'Full web experience available.' },
+  { id: 'pinterest', name: 'Pinterest', description: 'Discover and save ideas from around the web.', departmentIds: ['social-media'], websiteUrl: 'https://www.pinterest.com', webAvailability: 'Full web experience available.' },
+  { id: 'reddit', name: 'Reddit', description: 'Join interest-based communities and discussions.', departmentIds: ['social-media'], websiteUrl: 'https://www.reddit.com', webAvailability: 'Full web experience available.' },
+  { id: 'threads', name: 'Threads', description: 'Follow conversations and share updates on Threads.', departmentIds: ['social-media'], websiteUrl: 'https://www.threads.com', webAvailability: 'Full web experience available.' },
+  { id: 'quora', name: 'Quora', description: 'Explore questions and answers from people and experts.', departmentIds: ['social-media'], websiteUrl: 'https://www.quora.com', webAvailability: 'Full web experience available.' },
+  { id: 'tumblr', name: 'Tumblr', description: 'Share posts and discover creative communities.', departmentIds: ['social-media'], websiteUrl: 'https://www.tumblr.com', webAvailability: 'Full web experience available.' },
+  { id: 'tata-cliq', name: 'Tata CLiQ', description: 'Shop fashion, lifestyle, and premium brands online.', departmentIds: ['shopping-ecommerce'], websiteUrl: 'https://www.tatacliq.com', webAvailability: 'Online shopping website.' },
+  { id: 'nykaa', name: 'Nykaa', description: 'Shop beauty, personal care, and fashion products.', departmentIds: ['shopping-ecommerce'], websiteUrl: 'https://www.nykaa.com', webAvailability: 'Online shopping website.' },
+  { id: 'croma', name: 'Croma', description: 'Explore consumer electronics and appliances online.', departmentIds: ['shopping-ecommerce'], websiteUrl: 'https://www.croma.com', webAvailability: 'Online shopping website.' },
+  { id: 'ikea', name: 'IKEA India', description: 'Browse home furnishings and shop IKEA India online.', departmentIds: ['shopping-ecommerce'], websiteUrl: 'https://www.ikea.com/in/en/', webAvailability: 'Online shopping website.' },
+  { id: 'decathlon', name: 'Decathlon India', description: 'Shop sports equipment, clothing, and outdoor gear.', departmentIds: ['shopping-ecommerce'], websiteUrl: 'https://www.decathlon.in', webAvailability: 'Online shopping website.' },
+  { id: 'kfc', name: 'KFC India', description: 'Browse the menu and order from KFC India.', departmentIds: ['food-dining'], websiteUrl: 'https://online.kfc.co.in', webAvailability: 'Online ordering in supported locations.' },
+  { id: 'eatsure', name: 'EatSure', description: 'Discover and order meals from EatSure brands.', departmentIds: ['food-dining'], websiteUrl: 'https://www.eatsure.com', webAvailability: 'Online ordering in supported locations.' },
+  { id: 'starbucks-india', name: 'Starbucks India', description: 'Explore Starbucks India coffee, food, and offers.', departmentIds: ['food-dining'], websiteUrl: 'https://www.starbucks.in', webAvailability: 'Website and store information; some ordering features vary by location.' },
+  { id: 'burger-king-india', name: 'Burger King India', description: 'Browse Burger King India menus and offers.', departmentIds: ['food-dining'], websiteUrl: 'https://www.burgerking.in', webAvailability: 'Website; ordering availability varies by location.' },
+  { id: 'country-delight', name: 'Country Delight', description: 'Explore daily dairy, grocery, and fresh food delivery.', departmentIds: ['grocery-essentials'], websiteUrl: 'https://countrydelight.in', webAvailability: 'Website; service availability varies by location.' },
+  { id: 'freshtohome', name: 'FreshToHome', description: 'Shop fresh fish, meat, and poultry online.', departmentIds: ['grocery-essentials'], websiteUrl: 'https://www.freshtohome.com', webAvailability: 'Online shopping in supported locations.' },
+  { id: 'makemytrip', name: 'MakeMyTrip', description: 'Plan and book flights, hotels, and holidays.', departmentIds: ['travel-transportation'], websiteUrl: 'https://www.makemytrip.com', webAvailability: 'Full booking website available.' },
+  { id: 'booking-com', name: 'Booking.com', description: 'Search and reserve accommodation and travel stays.', departmentIds: ['travel-transportation'], websiteUrl: 'https://www.booking.com', webAvailability: 'Full booking website available.' },
+  { id: 'airbnb', name: 'Airbnb', description: 'Find stays and experiences from local hosts.', departmentIds: ['travel-transportation'], websiteUrl: 'https://www.airbnb.co.in', webAvailability: 'Full booking website available.' },
+  { id: 'ixigo', name: 'ixigo', description: 'Plan train, flight, and bus journeys in India.', departmentIds: ['travel-transportation'], websiteUrl: 'https://www.ixigo.com', webAvailability: 'Full booking website available.' },
+  { id: 'skyscanner', name: 'Skyscanner', description: 'Compare flights, hotels, and car hire.', departmentIds: ['travel-transportation'], websiteUrl: 'https://www.skyscanner.co.in', webAvailability: 'Full booking website available.' },
+  { id: 'abhibus', name: 'AbhiBus', description: 'Search and book bus tickets across India.', departmentIds: ['travel-transportation'], websiteUrl: 'https://www.abhibus.com', webAvailability: 'Full booking website available.' },
+  { id: 'sonyliv', name: 'SonyLIV', description: 'Stream SonyLIV shows, films, and sports online.', departmentIds: ['entertainment-streaming'], websiteUrl: 'https://www.sonyliv.com', webAvailability: 'Streaming web experience available.' },
+  { id: 'zee5', name: 'ZEE5', description: 'Stream movies, TV shows, and originals.', departmentIds: ['entertainment-streaming'], websiteUrl: 'https://www.zee5.com', webAvailability: 'Streaming web experience available.' },
+  { id: 'crunchyroll', name: 'Crunchyroll', description: 'Watch anime series and films online.', departmentIds: ['entertainment-streaming'], websiteUrl: 'https://www.crunchyroll.com', webAvailability: 'Streaming web experience available.' },
+  { id: 'twitch', name: 'Twitch', description: 'Watch live streams and connect with creators.', departmentIds: ['entertainment-streaming'], websiteUrl: 'https://www.twitch.tv', webAvailability: 'Full web experience available.' },
+  { id: 'udemy', name: 'Udemy', description: 'Learn skills with on-demand online courses.', departmentIds: ['education-learning'], websiteUrl: 'https://www.udemy.com', webAvailability: 'Full learning website available.' },
+  { id: 'edx', name: 'edX', description: 'Explore online courses and programs from universities.', departmentIds: ['education-learning'], websiteUrl: 'https://www.edx.org', webAvailability: 'Full learning website available.' },
+  { id: 'skillshare', name: 'Skillshare', description: 'Learn creative and practical skills through online classes.', departmentIds: ['education-learning'], websiteUrl: 'https://www.skillshare.com', webAvailability: 'Full learning website available.' },
+  { id: 'byjus', name: 'BYJU’S', description: 'Access digital learning resources and lessons.', departmentIds: ['education-learning'], websiteUrl: 'https://byjus.com', webAvailability: 'Website; account and service availability may vary.' },
+  { id: 'google-classroom', name: 'Google Classroom', description: 'Organize classes, assignments, and learning materials.', departmentIds: ['education-learning'], websiteUrl: 'https://classroom.google.com', webAvailability: 'Full browser experience available.' },
+  { id: 'wellfound', name: 'Wellfound', description: 'Explore startup jobs and connect with growing companies.', departmentIds: ['jobs-careers'], websiteUrl: 'https://wellfound.com', webAvailability: 'Full web experience available.' },
+  { id: 'glassdoor', name: 'Glassdoor', description: 'Research employers, workplace reviews, and jobs.', departmentIds: ['jobs-careers'], websiteUrl: 'https://www.glassdoor.com', webAvailability: 'Full web experience available.' },
+  { id: 'cutshort', name: 'Cutshort', description: 'Discover technology jobs and hiring opportunities.', departmentIds: ['jobs-careers'], websiteUrl: 'https://cutshort.io', webAvailability: 'Full web experience available.' },
+  { id: 'healthifyme', name: 'HealthifyMe', description: 'Track nutrition and fitness with HealthifyMe online.', departmentIds: ['healthcare-fitness'], websiteUrl: 'https://www.healthifyme.com', webAvailability: 'Website available; some tracking features may require the mobile app.' },
+  { id: 'webmd', name: 'WebMD', description: 'Browse health information and wellness resources.', departmentIds: ['healthcare-fitness'], websiteUrl: 'https://www.webmd.com', webAvailability: 'Full information website available.' },
+  { id: 'myfitnesspal', name: 'MyFitnessPal', description: 'Track food, nutrition, and fitness activity online.', departmentIds: ['healthcare-fitness'], websiteUrl: 'https://www.myfitnesspal.com', webAvailability: 'Website available; some tracking features may require the mobile app.' },
+  { id: 'canva', name: 'Canva', description: 'Create designs, presentations, and visual content online.', departmentIds: ['ai-technology'], websiteUrl: 'https://www.canva.com', webAvailability: 'Full browser design editor available.' },
+  { id: 'figma', name: 'Figma', description: 'Design and collaborate on interfaces in your browser.', departmentIds: ['ai-technology'], websiteUrl: 'https://www.figma.com', webAvailability: 'Full browser design editor available.' },
+  { id: 'notion', name: 'Notion', description: 'Create docs, notes, and project workspaces.', departmentIds: ['ai-technology'], websiteUrl: 'https://www.notion.so', webAvailability: 'Full web workspace available.' },
+  { id: 'microsoft-copilot', name: 'Microsoft Copilot', description: 'Use Microsoft’s AI assistant for answers and creation.', departmentIds: ['ai-technology'], websiteUrl: 'https://copilot.microsoft.com', webAvailability: 'Browser AI assistant available.' },
+  { id: 'deepseek', name: 'DeepSeek', description: 'Explore chat and AI models from DeepSeek online.', departmentIds: ['ai-technology'], websiteUrl: 'https://www.deepseek.com', webAvailability: 'Browser chat availability may require an account.' },
+]
+
+const simpleIconSlugs = {
+  zoom: 'zoom', discord: 'discord', slack: 'slack', 'google-meet': 'googlemeet', 'microsoft-teams': 'microsoftteams', 'proton-mail': 'protonmail',
+  linkedin: 'linkedin', pinterest: 'pinterest', reddit: 'reddit', threads: 'threads', quora: 'quora', tumblr: 'tumblr', 'tata-cliq': 'tata', nykaa: 'nykaa', croma: 'croma', ikea: 'ikea', decathlon: 'decathlon',
+  kfc: 'kfc', eatsure: 'eatsure', 'starbucks-india': 'starbucks', 'burger-king-india': 'burgerking', 'country-delight': 'countrydelight', freshtohome: 'freshtohome', makemytrip: 'makemytrip', 'booking-com': 'bookingdotcom', airbnb: 'airbnb', ixigo: 'ixigo', skyscanner: 'skyscanner', abhibus: 'abhibus',
+  sonyliv: 'sonyliv', zee5: 'zee5', crunchyroll: 'crunchyroll', twitch: 'twitch', udemy: 'udemy', edx: 'edx', skillshare: 'skillshare', byjus: 'byjus', 'google-classroom': 'googleclassroom', wellfound: 'wellfound', glassdoor: 'glassdoor', cutshort: 'cutshort', healthifyme: 'healthifyme', webmd: 'webmd', myfitnesspal: 'myfitnesspal', canva: 'canva', figma: 'figma', notion: 'notion', 'microsoft-copilot': 'microsoftcopilot', deepseek: 'deepseek',
+}
+export const apps = appRecords.map(app => ({ ...app, logo: simpleIconSlugs[app.id] ? `https://cdn.simpleicons.org/${simpleIconSlugs[app.id]}` : `/app-logos/${app.id}.${['claude', 'perplexity', 'github'].includes(app.id) ? 'svg' : 'jpg'}` }))
+export const getDepartmentApps = departmentId => apps.filter(app => app.departmentIds.includes(departmentId))
+export const appById = id => apps.find(app => app.id === id)
+export const getDepartmentById = id => departments.find(department => department.id === id)

@@ -1,0 +1,50 @@
+# OS and editor files
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Dependencies and generated output
+**/node_modules/
+**/dist/
+**/build/
+coverage/
+.coverage
+*.tsbuildinfo
+*.pid
+
+# Local environment and secrets. Keep only documented placeholders.
+.env
+.env.*
+!.env.example
+
+# Runtime files, logs, databases, and local dumps
+server/uploads/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.sql
+!server/prisma/migrations/**/migration.sql
+*.dump
+*.backup
+*.bak
+*.mysql
+*.mysql.sql
+*.sql.gz
+*.sql.zip
+*.sql.backup
+*.sql.dump
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx

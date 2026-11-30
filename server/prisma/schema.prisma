@@ -1,0 +1,177 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String         @id @default(uuid()) @db.Char(36)
+  email        String?        @unique @db.VarChar(254)
+  phone        String?        @unique @db.VarChar(20)
+  name         String         @default("ONEHUB user") @db.VarChar(100)
+  googleName   String?        @map("google_name") @db.VarChar(100)
+  displayName  String         @default("ONEHUB user") @map("display_name") @db.VarChar(100)
+  username     String?        @unique @db.VarChar(30)
+  picture      String?        @db.VarChar(2048)
+  passwordHash String?        @db.VarChar(100)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  identities   UserIdentity[]
+  roles        UserRole[]
+  favourites   AppFavourite[]
+  recentApps   RecentApp[]
+  auditLogs    AdminAuditLog[]
+
+  @@index([createdAt])
+  @@map("users")
+}
+
+model UserIdentity {
+  id                String   @id @default(uuid()) @db.Char(36)
+  userId            String   @db.Char(36)
+  provider          String   @db.VarChar(40)
+  providerSubject   String   @db.VarChar(255)
+  createdAt         DateTime @default(now())
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerSubject])
+  @@index([userId])
+  @@map("user_identities")
+}
+
+model Role {
+  id        String     @id @default(uuid()) @db.Char(36)
+  name      String     @unique @db.VarChar(40)
+  createdAt DateTime   @default(now())
+  users     UserRole[]
+
+  @@map("roles")
+}
+
+model UserRole {
+  userId     String   @db.Char(36)
+  roleId     String   @db.Char(36)
+  assignedAt DateTime @default(now())
+  assignedBy String?  @db.Char(36)
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role       Role     @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+  @@index([roleId])
+  @@map("user_roles")
+}
+
+model Department {
+  id           String           @id @db.VarChar(100)
+  name         String           @db.VarChar(100)
+  description  String           @db.VarChar(500)
+  iconKey      String           @default("MessageCircle") @db.VarChar(80)
+  color        String           @default("blue") @db.VarChar(30)
+  enabled      Boolean          @default(true)
+  displayOrder Int              @default(0)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  apps         AppDepartment[]
+
+  @@index([enabled, displayOrder])
+  @@map("departments")
+}
+
+model App {
+  id             String           @id @db.VarChar(100)
+  name           String           @db.VarChar(100)
+  description    String           @db.VarChar(500)
+  logoUrl        String?          @db.VarChar(2048)
+  webAvailability String?         @db.VarChar(240)
+  enabled        Boolean          @default(true)
+  featured       Boolean          @default(false)
+  sortOrder      Int              @default(0)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  departments    AppDepartment[]
+  links          AppLink[]
+  favourites     AppFavourite[]
+  recentApps     RecentApp[]
+
+  @@index([enabled, featured, sortOrder])
+  @@index([createdAt])
+  @@map("apps")
+}
+
+model AppDepartment {
+  appId        String     @db.VarChar(100)
+  departmentId String     @db.VarChar(100)
+  assignedAt   DateTime   @default(now())
+  app          App        @relation(fields: [appId], references: [id], onDelete: Cascade)
+  department   Department @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+
+  @@id([appId, departmentId])
+  @@index([departmentId])
+  @@map("app_departments")
+}
+
+enum AppLinkType {
+  WEBSITE
+  ANDROID
+  IOS
+  OTHER
+}
+
+model AppLink {
+  id        String      @id @default(uuid()) @db.Char(36)
+  appId     String      @db.VarChar(100)
+  type      AppLinkType
+  url       String      @db.VarChar(2048)
+  label     String?     @db.VarChar(80)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+  app       App         @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@unique([appId, type])
+  @@index([type])
+  @@map("app_links")
+}
+
+model AppFavourite {
+  userId    String   @db.Char(36)
+  appId     String   @db.VarChar(100)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  app       App      @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@id([userId, appId])
+  @@index([appId])
+  @@map("app_favourites")
+}
+
+model RecentApp {
+  userId       String   @db.Char(36)
+  appId        String   @db.VarChar(100)
+  openedAt     DateTime @default(now())
+  openCount    Int      @default(1)
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  app          App      @relation(fields: [appId], references: [id], onDelete: Cascade)
+
+  @@id([userId, appId])
+  @@index([userId, openedAt])
+  @@map("recent_apps")
+}
+
+model AdminAuditLog {
+  id           String   @id @default(uuid()) @db.Char(36)
+  actorUserId  String   @db.Char(36)
+  action       String   @db.VarChar(80)
+  resourceType String   @db.VarChar(40)
+  resourceId   String?  @db.VarChar(100)
+  details      Json?
+  ipAddress    String?  @db.VarChar(45)
+  createdAt    DateTime @default(now())
+  actor        User     @relation(fields: [actorUserId], references: [id], onDelete: Restrict)
+
+  @@index([createdAt])
+  @@index([resourceType, resourceId])
+  @@map("admin_audit_logs")
+}
