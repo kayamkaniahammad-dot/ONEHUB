@@ -215,11 +215,19 @@ GitHub Actions runs the same schema validation, backend tests, frontend tests, a
 
 ## Screenshots
 
-Add sanitized project screenshots to `docs/screenshots/` and link them here. Suggested captures: public home, app catalogue, department browse, profile, and administrator workspace. Do not include passwords, tokens, private account details, or other personal information in screenshots.
+The screenshots below show the public guest experience. They use a generic Guest User account and contain no credentials or private account details.
 
-<!-- Example: ![ONEHUB app directory](docs/screenshots/home.png) -->
+### Home
 
-No screenshots are included yet; add review-ready captures before sharing the repository as a portfolio.
+![ONEHUB home page](docs/screenshots/home.png)
+
+### App catalogue
+
+![ONEHUB app catalogue](docs/screenshots/apps.png)
+
+### Departments
+
+![ONEHUB department catalogue](docs/screenshots/departments.png)
 
 ## Project notes
 
